@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Streak: a small habit tracker</title>
+  <meta name="description" content="Track a few daily habits. Works offline and installs to your home screen. A starter PWA template.">
+  <meta name="theme-color" content="#121212">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/nova.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow" id="today-label">Today</p>
+        <h1 id="title">Keep the streak.</h1>
+      </div>
+      <div class="top-actions">
+        <span class="badge" id="net" title="Network status">online</span>
+        <button class="btn small" id="install" hidden>Install</button>
+      </div>
+    </header>
+
+    <section class="summary rise d1" aria-label="Today's progress">
+      <div class="ring" id="ring" role="img" aria-label="0 of 0 done">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="fill" id="ring-fill"/></svg>
+        <p class="ring-num"><span id="done-count">0</span><small>/<span id="total-count">0</span></small></p>
+      </div>
+      <div class="summary-text">
+        <p class="big" id="best-line">Best streak 0 days</p>
+        <p class="muted" id="hint">Tap a habit to mark today done.</p>
+      </div>
+    </section>
+
+    <div class="week mono" aria-hidden="true" id="week-head"></div>
+    <ul class="habits rise d2" id="habits" aria-label="Habits"></ul>
+    <p class="empty muted" id="empty" hidden>No habits yet. Add one below.</p>
+
+    <form class="add rise d3" id="add-form" autocomplete="off">
+      <label class="sr" for="new-habit">New habit</label>
+      <input id="new-habit" name="name" maxlength="40" placeholder="Add a habit, e.g. Read 10 pages" required>
+      <button class="btn primary" type="submit" aria-label="Add habit">Add</button>
+    </form>
+
+    <footer class="foot mono muted">
+      <span>Saved on this device only</span>
+      <button class="linkish" id="reset" type="button">Reset demo</button>
+    </footer>
+  </div>
+  <template id="habit-tpl">
+    <li class="habit">
+      <button class="habit-main" type="button" aria-pressed="false">
+        <span class="check" aria-hidden="true"></span>
+        <span class="habit-name"></span>
+        <span class="streak mono"></span>
+      </button>
+      <div class="dots" aria-hidden="true"></div>
+      <button class="del" type="button" aria-label="Delete habit">&times;</button>
+    </li>
+  </template>
+</body>
+</html>

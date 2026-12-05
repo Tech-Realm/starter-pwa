@@ -1,0 +1,48 @@
+version: 1
+kind: project
+code:
+  - id: tokens
+    path: assets/nova.css
+    symbol: bg
+    lines: [26, 39]
+    sha256: 6c0719d99d22f90a39fee79585927e5ef9d7ac242269fc25b935a097127532fa
+    role: config
+  - id: render
+    path: assets/app.js
+    symbol: render
+    lines: [50, 86]
+    sha256: 45c126f20f46bb451690083fb60474fcadc1448acdbf9bd54fcf16aa0d5bd9bc
+    role: renders
+  - id: streak
+    path: assets/app.js
+    symbol: streak
+    lines: [38, 43]
+    sha256: 3d3ffe0a7407bfcf91f6b8cb48fbad1d361b2ac09126dbda1e1aafac22af1037
+    role: other
+  - id: precache
+    path: sw.js
+    symbol: VERSION
+    lines: [3, 15]
+    sha256: 55526230d00cfee91b673f9aad3f99af9e9abcf0cf716f1032e1b441ef1bbdea
+    role: config
+  - id: habit-row
+    path: assets/app.css
+    symbol: display
+    lines: [31, 43]
+    sha256: 11e702ba2e493a49997304fcc756fd25c0569c79f412191242ec43cfe9c2a686
+    role: config
+screens:
+  - route: /
+    file: index.html
+    line: 20
+flows:
+  - name: mark a habit done offline
+    steps: ["./dev.sh", "open at 390 wide", "tap a habit", "go offline in devtools", "reload"]
+    demo:
+      start: ./dev.sh
+      url: http://127.0.0.1:5173/
+      action: tap Walk 20 minutes, then reload while offline
+      expect: "the habit stays done, the badge says offline"
+services: []
+verify:
+  - python3 scripts/check.py

@@ -1,0 +1,63 @@
+/* Streak layout: one narrow column, built for 390 px and thumbs. Tokens from nova.css. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body { min-height: 100dvh; }
+.app {
+  width: min(560px, 100%); margin-inline: auto;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  display: grid; gap: 22px;
+}
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-top: 8px; }
+.top h1 { font-size: clamp(2.2rem, 9vw, 3rem); margin-top: 8px; }
+.top-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; padding-top: 2px; }
+.btn.small { min-height: 36px; padding: 0 14px; font-size: 13px; }
+#net.offline { color: var(--accent); border-color: #5a4520; }
+
+.summary { display: flex; align-items: center; gap: 20px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.ring { position: relative; width: 96px; height: 96px; flex-shrink: 0; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 8; }
+.ring .track { stroke: #2c2c2c; }
+.ring .fill { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset .6s var(--ease); }
+.ring-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 1px; font: 500 30px/1 var(--display); }
+.ring-num small { font: 500 13px var(--mono); color: var(--muted); }
+.summary-text { display: grid; gap: 6px; }
+.big { font: 500 20px/1.2 var(--display); }
+
+.week { display: grid; grid-template-columns: 1fr repeat(7, 22px) 32px; gap: 6px; align-items: end; font-size: 10px; color: var(--muted); padding: 0 12px; margin-bottom: -14px; }
+.week span { text-align: center; }
+.week span.today { color: var(--ink); }
+
+.habits { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.habit { display: grid; grid-template-columns: 1fr auto 32px; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 6px 0 6px 6px; transition: border-color .2s var(--ease); }
+.habit.done { border-color: #5a4520; }
+.habit-main { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; min-height: 56px; padding: 6px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; border-radius: 10px; }
+.check { grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #4a4a48; display: grid; place-items: center; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.habit.done .check { background: var(--accent); border-color: var(--accent); }
+.habit.done .check::after { content: ''; width: 10px; height: 6px; border: 2px solid var(--accent-ink); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.habit-name { font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+.streak { font-size: 11px; color: var(--muted); }
+.habit.done .streak { color: var(--ink); }
+.dots { display: grid; grid-template-columns: repeat(7, 22px); gap: 6px; }
+.dots i { width: 10px; height: 10px; margin: auto; border-radius: 50%; background: #2c2c2c; }
+.dots i.on { background: #8a8a88; }
+.dots i.on.today { background: var(--accent); }
+.del { width: 32px; height: 44px; border: 0; background: none; color: #5a5a58; font-size: 20px; cursor: pointer; border-radius: 8px; }
+.del:hover { color: var(--ink); }
+.empty { text-align: center; padding: 24px 0; }
+
+.add { display: flex; gap: 10px; position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); }
+.add input { font-size: 16px; background: #151515; }
+
+.foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding-top: 4px; }
+.linkish { background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; min-height: 32px; }
+
+@media (max-width: 400px) {
+  .week { grid-template-columns: 1fr repeat(7, 16px) 28px; gap: 4px; padding: 0 8px; }
+  .dots { grid-template-columns: repeat(7, 16px); gap: 4px; }
+  .dots i { width: 8px; height: 8px; }
+  .habit { grid-template-columns: 1fr auto 28px; }
+  .del { width: 28px; }
+}
+@media (min-width: 720px) {
+  .app { padding-top: 72px; }
+}

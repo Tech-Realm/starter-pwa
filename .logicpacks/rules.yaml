@@ -1,0 +1,31 @@
+version: 1
+protected:
+  - paths: ["assets/fonts/**"]
+    level: no-touch
+    why: Self-hosted OFL fonts with their licence file. Do not swap them for a CDN or add families.
+  - paths: ["sw.js"]
+    level: maintainer-review
+    why: A broken service worker keeps serving a stale or broken app to every installed phone. Bump VERSION on every shell change.
+  - paths: ["manifest.webmanifest"]
+    level: maintainer-review
+    why: Install name, icons and start URL; changing start_url or scope can orphan installed copies.
+forbidden:
+  - name: no-hardcoded-keys
+    regex: "(sk-|sk_live_|pk_live_|rk_live_)[A-Za-z0-9]{16,}"
+    level: failure
+    why: Everything in a PWA is public. Keys never go in it.
+  - name: no-font-cdn
+    regex: "fonts\\.googleapis\\.com|fonts\\.gstatic\\.com"
+    level: failure
+    why: Fonts are self-hosted and precached so the app works offline.
+  - name: new-dependency
+    pattern: new dependency
+    level: needs-approval
+    why: The template has no dependencies on purpose.
+required_checks:
+  - name: pwa
+    run: "python3 scripts/check.py"
+limits: {max_files_changed: 30, max_lines: 1200}
+agents:
+  must_read: [make-it-look-great]
+  ask_before: [changing the localStorage key or data shape, adding a backend or sync]
