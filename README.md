@@ -25,12 +25,12 @@ To deploy, upload the folder to any static host with HTTPS (GitHub Pages, Cloudf
 
 None. Data stays on the device in `localStorage`, so there is nothing to mock.
 
-If you add sync later (Supabase, Firebase, your own API), keep any secret key on a server and list the NAMES in `.env.example`. Example for `SUPABASE_ANON_KEY`:
+If you add sync later (Supabase, Firebase, your own API), keep any secret key on a server and list the NAMES in `.env.example`.
 
 To go live, add your own key to your local LogicPacks vault (the value never goes into the repo or a chat):
 
 ```bash
-logicpacks key add SUPABASE_ANON_KEY
+logicpacks key add NAME   # NAME = the variable your code reads
 ```
 
 or put it in a local `.env` (copy `.env.example`; `.env` is gitignored). Never paste key values into code, issues or an agent chat.
