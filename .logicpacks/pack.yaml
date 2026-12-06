@@ -1,13 +1,13 @@
 protocol: "1.1"
 kind: repo
 name: starter-pwa
-summary: Installable offline habit tracker PWA (manifest, service worker, localStorage), mobile first at 390 px. Static, no keys.
+summary: Tallyday, an installable offline-first daily planner PWA (habits, tasks, one-line journal) with manifest, service worker, IndexedDB, install prompt, background sync outbox and reminders. Static, no backend, no keys.
 repo:
   url: "https://github.com/Tech-Realm/starter-pwa"
   default_branch: main
 run:
   start: "python3 -m http.server ${PORT} --bind 127.0.0.1"
-  port: 5173
+  port: 5350
   health_url: "http://127.0.0.1:${PORT}/manifest.webmanifest"
   health_timeout: 10
 services: []

@@ -5,10 +5,13 @@ protected:
     why: Self-hosted OFL fonts with their licence file. Do not swap them for a CDN or add families.
   - paths: ["sw.js"]
     level: maintainer-review
-    why: A broken service worker keeps serving a stale or broken app to every installed phone. Bump VERSION on every shell change.
+    why: A broken service worker keeps serving a stale or broken app to every installed phone. Bump VERSION and update PRECACHE on every shell change.
   - paths: ["manifest.webmanifest"]
     level: maintainer-review
-    why: Install name, icons and start URL; changing start_url or scope can orphan installed copies.
+    why: Install name, icons and start URL; changing id, start_url or scope can orphan installed copies.
+  - paths: ["assets/js/db.js", "assets/js/lib/backup.js"]
+    level: maintainer-review
+    why: Stored data shape. A change needs a migration step in db.js, a matching step in backup.js and a test.
 forbidden:
   - name: no-hardcoded-keys
     regex: "(sk-|sk_live_|pk_live_|rk_live_)[A-Za-z0-9]{16,}"
@@ -18,14 +21,22 @@ forbidden:
     regex: "fonts\\.googleapis\\.com|fonts\\.gstatic\\.com"
     level: failure
     why: Fonts are self-hosted and precached so the app works offline.
+  - name: no-inline-script
+    regex: "<script(?![^>]*\\bsrc=)"
+    level: failure
+    why: The Content-Security-Policy forbids inline scripts.
+  - name: no-innerhtml
+    regex: "\\.innerHTML\\s*="
+    level: failure
+    why: Build DOM with the h() helper so user text can never become markup.
   - name: new-dependency
     pattern: new dependency
     level: needs-approval
     why: The template has no dependencies on purpose.
 required_checks:
   - name: pwa
-    run: "python3 scripts/check.py"
-limits: {max_files_changed: 30, max_lines: 1200}
+    run: "npm test"
+limits: {max_files_changed: 40, max_lines: 1500}
 agents:
   must_read: [make-it-look-great]
-  ask_before: [changing the localStorage key or data shape, adding a backend or sync]
+  ask_before: [changing the IndexedDB schema or the backup format, adding a backend or a real sync endpoint, changing the manifest id or scope]

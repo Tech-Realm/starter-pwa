@@ -2,47 +2,114 @@ version: 1
 kind: project
 code:
   - id: tokens
-    path: assets/nova.css
+    path: assets/css/app.css
     symbol: bg
-    lines: [26, 39]
-    sha256: 6c0719d99d22f90a39fee79585927e5ef9d7ac242269fc25b935a097127532fa
+    lines: [8, 30]
+    sha256: 67980d2c26049bbc760f381b4d110a184eb28a0ed9a48fc8027f24205d884ee3
     role: config
-  - id: render
-    path: assets/app.js
-    symbol: render
-    lines: [50, 86]
-    sha256: 45c126f20f46bb451690083fb60474fcadc1448acdbf9bd54fcf16aa0d5bd9bc
+  - id: tick
+    path: assets/css/app.css
+    symbol: flex
+    lines: [169, 182]
+    sha256: 4cbc417bd324879821849412bd989080b230741ee20b87001205c989676cd7d4
+    role: config
+  - id: habit-row
+    path: assets/js/components.js
+    symbol: habitRow
+    lines: [10, 32]
+    sha256: b4dcb5c1d5d2bb8b2223fcb601ae20db7665c930869c59d5aa73b0a9f7f8586f
     role: renders
+  - id: task-row
+    path: assets/js/components.js
+    symbol: taskRow
+    lines: [40, 66]
+    sha256: ed7cf73064220af12edc1decefa67e1e9610be5039d494bae8e9b6586fed89ae
+    role: renders
+  - id: swipe
+    path: assets/js/components.js
+    symbol: attachSwipe
+    lines: [68, 95]
+    sha256: b29a970b9c42d7dd13c88f17a8e67a1a4124f7a7ab0763a0ca168ee846c9a50a
+    role: handler
   - id: streak
-    path: assets/app.js
-    symbol: streak
-    lines: [38, 43]
-    sha256: 3d3ffe0a7407bfcf91f6b8cb48fbad1d361b2ac09126dbda1e1aafac22af1037
+    path: assets/js/lib/streaks.js
+    symbol: currentStreak
+    lines: [15, 25]
+    sha256: 0801f34941bce108ec59c9ed4af379055b0adbb802a433acd68c0c9671bf684e
     role: other
+  - id: repeat
+    path: assets/js/lib/repeat.js
+    symbol: nextDue
+    lines: [25, 51]
+    sha256: 57c8dd5c34f28930a36ae706ee5082bb20f08b81648eef297389bdbf82faf64e
+    role: other
+  - id: schema
+    path: assets/js/db.js
+    symbol: STEPS
+    lines: [18, 33]
+    sha256: 0df35b72aa938a64bde678ba8c55e2d4cf6e89cb4ae3bf7d53e0f31591d19d5a
+    role: config
+  - id: toggle-task
+    path: assets/js/store.js
+    symbol: toggleTask
+    lines: [174, 199]
+    sha256: 544ce31c807f2e09a041e19f735b86a192b079d7e380400e6257541dd350b2d8
+    role: mutates
+  - id: outbox-flush
+    path: assets/js/lib/outbox.js
+    symbol: flush
+    lines: [23, 51]
+    sha256: 5d0b2daa41cd1195ca66e0cb1c3f395fb61b95aa63024352cb65b755d041e9ee
+    role: handler
   - id: precache
     path: sw.js
     symbol: VERSION
-    lines: [3, 15]
-    sha256: 55526230d00cfee91b673f9aad3f99af9e9abcf0cf716f1032e1b441ef1bbdea
+    lines: [15, 53]
+    sha256: c30b9c035b4c7d676a1183edcb1f0d3331721cfa3e97516c8dbf7d9f4a2e9f38
     role: config
-  - id: habit-row
-    path: assets/app.css
-    symbol: display
-    lines: [31, 43]
-    sha256: 11e702ba2e493a49997304fcc756fd25c0569c79f412191242ec43cfe9c2a686
-    role: config
+  - id: navigation
+    path: sw.js
+    symbol: handleNavigation
+    lines: [89, 103]
+    sha256: 9815bc4bc551d5c619405cca46c2a6d953f8461fe02b9b7e0300e73422868244
+    role: handler
+  - id: sw-register
+    path: assets/js/update.js
+    symbol: registerServiceWorker
+    lines: [11, 33]
+    sha256: 0cea0e9509b64f253502263f83740c77a11194994e04538fc15bc6d2f38ae3c0
+    role: handler
+  - id: install-state
+    path: assets/js/install.js
+    symbol: installState
+    lines: [25, 30]
+    sha256: 3e686460a6779335cc5cd2d87570e64782ae7200e192f9d93610638211e23277
+    role: other
+  - id: sync-stub
+    path: assets/js/sync.js
+    symbol: deliver
+    lines: [20, 24]
+    sha256: f6e93586529be878ad334e427356cbfffd3c37c0bf35eca4af7e973e8894c04f
+    role: other
+  - id: csp-test
+    path: scripts/check.mjs
+    symbol: pngSize
+    lines: [19, 23]
+    sha256: 91946973f0a5c625b9387d8d7239df48863f499f4bc0657f4f1465806680f8b6
+    role: test
 screens:
   - route: /
     file: index.html
-    line: 20
+    line: 1
 flows:
-  - name: mark a habit done offline
-    steps: ["./dev.sh", "open at 390 wide", "tap a habit", "go offline in devtools", "reload"]
+  - name: tick a habit and add a task offline, then sync
+    steps: ["./dev.sh", "open at 390 wide", "tick Drink water", "go offline in devtools", "add a task", "reload", "go back online"]
     demo:
       start: ./dev.sh
-      url: http://127.0.0.1:5173/
-      action: tap Walk 20 minutes, then reload while offline
-      expect: "the habit stays done, the badge says offline"
+      url: http://127.0.0.1:5350/
+      action: add a task while offline, reload, then go online
+      expect: "the task is still there after the reload and the waiting pill clears when you are back online"
 services: []
 verify:
-  - python3 scripts/check.py
+  - node scripts/check.mjs
+  - node --test tests/*.test.mjs

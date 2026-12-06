@@ -1,110 +1,95 @@
 ---
 name: make-it-look-great
-description: Restyle or extend the starter-pwa habit tracker (installable, offline, mobile first) in the NovaMotion look: near-black, Fraunces headlines, Geist UI, one amber accent. Use before changing index.html, assets/, sw.js or the manifest.
+description: Restyle or extend Tallyday (starter-pwa), the installable offline daily planner: pine green and marigold on sage paper, Bricolage Grotesque headings, Figtree text, tactile pressable controls and tally-mark streaks. Use before changing index.html, assets/, sw.js or the manifest.
 ---
-# Make it look great (starter-pwa)
+# Make it look great (starter-pwa / Tallyday)
 
-Use this when you restyle, extend or add a screen to this app. Follow the rules below exactly; they keep every screen in one
-visual language (dark, calm, one warm accent, serif headlines) and keep the page fast on a phone.
+Use this when you restyle, extend or add a screen. It keeps every screen in one language (warm paper, one deep green, one marigold accent,
+controls that feel like keys you press) and keeps the app fast, installable and offline-safe.
 
 ## Where the look lives
 
-- `assets/nova.css` lines 26-39: colour tokens, fonts, easing, buttons, badges, `.rise`.
-- `assets/app.css`: the column, summary ring, habit rows (lines 31-43), add form, 400 px breakpoint.
-- `assets/app.js`: `load`, `streak`, `render` (lines 50-86), toggle, install prompt, service worker registration.
-- `sw.js`: precache list and caching strategy. `manifest.webmanifest`: name, colours, icons.
+- `assets/css/app.css`: tokens (`:root`, then the dark overrides), shell and nav, cards, the tick control, forms, sheets, swipe, heat map, charts.
+- `assets/js/components.js`: `habitRow`, `taskRow`, swipe (`attachSwipe`) and drag (`attachDrag`).
+- `assets/js/ui.js`: toast, sheets, `tally()` glyph, `heatmap()`, `weeklyChart()`, `weekStrip()` (hand-drawn SVG, no chart library).
+- `assets/js/views/*.js`: one file per screen. `assets/js/lib/dom.js`: the `h()` element builder and the icon set.
+- `sw.js` and `manifest.webmanifest`: precache list, strategies, install metadata.
 
-Run it first and look at it: `./dev.sh` (no keys needed), then open http://127.0.0.1:5173 (service workers need localhost or HTTPS). Check 1440 px wide and 390 px wide.
+Run it first and look at it: `./dev.sh`, open http://127.0.0.1:5350 (service workers need localhost or HTTPS), load sample data from the empty state,
+then check 390 px and 1440 px wide, light and dark.
 
-## Colour (use the tokens, never new hex values)
+## Colour (tokens only, never new hex values in components)
 
-| token | value | use |
-|---|---|---|
-| `--bg` | `#121212` | page background |
-| `--panel` | `#1b1b1b` | cards, panels, inputs on hover |
-| `--line` | `#2c2c2c` | 1 px borders and dividers |
-| `--ink` | `#ececea` | body text and headlines |
-| `--muted` | `#a3a3a1` | secondary text, labels |
-| `--accent` | `#efb548` | ONE warm accent: the primary button, the one number or word that matters, focus rings |
+| token | light | dark | use |
+|---|---|---|---|
+| `--bg` | `#E9EEE6` | `#0F1814` | page (sage paper / night pine) |
+| `--surface` | `#FBFCF8` | `#172420` | cards, inputs, sheets |
+| `--ink` | `#16241D` | `#E9F0EA` | text, the pressed-key outline of ticks |
+| `--muted` | `#50615A` | `#9FB2A7` | secondary text (AA on both surfaces) |
+| `--primary` | `#1D5A43` | `#5FC79B` | buttons, done states, heat-map full, focus on light |
+| `--accent` | `#F0B429` | `#F5C451` | streak tallies, progress pips, the current week bar, offline pill |
+| `--danger` | `#B3361F` | `#FF8E78` | overdue, delete |
 
-- One accent per view. If two things are amber, one of them is wrong.
-- No gradients on text, no glows, no drop shadows heavier than a 1 px line. Depth comes from `--panel` on `--bg`.
-- Status colours are allowed only inside small badges (mock = amber, live = green).
+- Two colours do all the work: green means done or primary, marigold means momentum (streaks, progress, today). Never use marigold for buttons.
+- No gradients (the multi-count ring is the one `conic-gradient`), no glass, no coloured shadows. Depth is a 1.5 px `--line` border plus the soft `--shadow`.
+- Theme switching is `data-theme` on `<html>` (auto, light, dark); keep both blocks of tokens in step.
 
 ## Type
 
-- Headlines: **Fraunces** (`var(--display)`), weight 400-600, letter-spacing -0.02em, line-height 1.05. Big: `clamp(2.6rem, 7vw, 5.2rem)` for h1.
-- UI and body: **Geist** (`var(--sans)`), 15-17 px, line-height 1.55. Labels, numbers, code, eyebrows: **Geist Mono** (`var(--mono)`), 11-13 px, uppercase with 0.12em tracking for eyebrows.
-- Fonts are self-hosted woff2 from the OFL `@fontsource-variable` packages in `assets/fonts/`, with `font-display: swap`. Never add a Google Fonts link or a second font family.
-- Line length 45-75 characters for paragraphs (`max-width: 60ch`).
+- Headings and numbers: **Bricolage Grotesque** (`--display`), weight 650 to 700, letter-spacing -0.02em to -0.035em. h1 is the weekday or screen name: `clamp(2rem, 8.5vw, 3.1rem)`, 3.6rem from 900 px.
+- Body and controls: **Figtree** (`--sans`), 16 px minimum for inputs (stops iOS zoom), line-height 1.5, sentence case everywhere.
+- Both are self-hosted variable woff2 in `assets/fonts/` with `font-display: swap`, preloaded in `index.html`, and listed in the precache. Never link a font CDN or add a third family.
 
-## Composition: one asset carries the page, the UI is the hero
+## The memorable thing: tactile ticks and tally marks
 
-- Each view has ONE thing that carries it: the habit list with today's ring above it; the UI is the hero, there is no decorative background. Everything else is quiet text on dark.
-- No stock photos, no illustration packs, no icon soup. If you need an image, use a real capture of the app.
-- Generous space: sections at least 96 px apart on desktop, 64 px on mobile. Align to one 1120 px column.
+- Every check (`.tick`) is a key: 2 px ink outline, a 3 px solid underside, and it sinks 2 px when pressed or done (`.tick.is-done`). Buttons (`.btn`) do the same with a 2 px edge. Do not replace them with flat checkboxes.
+- Streaks are drawn as tally marks (`tally()` in `ui.js`): one stroke per day, the fifth crosses the four. Use the glyph plus the number; never an emoji flame.
+- Habits with a target above 1 use the ring variant (`.is-multi`, progress in `--p`): tap adds one, the small minus removes one.
+- Radius: 12 px controls, 18 px cards, 24 px sheets. Hit areas at least 44 px; the visible tick is 48 px.
 
-## Motion explains, it does not decorate
+## Composition
 
-- Entrances: elements rise 14 px and fade in once, `0.8s cubic-bezier(0.22, 1, 0.36, 1)`, staggered 80 ms (`.rise .d1 .d2 ...`). Nothing loops except the hero field.
-- Background field (if this view has one): canvas 2D dot matrix with slow wave lines, capped at 30 fps, devicePixelRatio capped at 1.5, paused when off-screen (IntersectionObserver) and in hidden tabs (visibilitychange), one still frame under `prefers-reduced-motion`. Quieter dots behind the headline so it always reads. No video backgrounds, no Lottie, no WebGL for decoration.
-- Hover: border colour or 1 px lift only, 200 ms with the same easing.
-- Every animation must respect `prefers-reduced-motion: reduce`.
+- Phone first: one column, bottom tab bar (5 destinations), sticky top bar with the brand, the offline pill and the Install button.
+- From 900 px: a left rail with the brand and navigation, content up to 1100 px. Today becomes two panes (habits and this-week strip on the left, tasks and the one-line note on the right); Habits, Insights, Settings and Tasks use two columns of cards.
+- Sheets (native `<dialog>`) rise from the bottom on phones and centre on desktop. Confirmations use the same sheet.
+- Structure carries meaning: card titles name the content, the count badge is the number of items, the dashed heat-map cells mean "not scheduled that day".
+- Empty states say what to do next and offer "Try with sample data". Errors say what went wrong and how to fix it, with no apology.
 
-## Mobile first (390 px)
+## Motion
 
-- Design at 390 px first, then widen. No horizontal scroll at 390 px (`document.documentElement.scrollWidth <= 390`).
-- Tap targets at least 44 px tall. Inputs at least 16 px font so iOS does not zoom.
-- Stack columns below 720 px; keep the primary action visible without scrolling.
+- Only motion that answers a touch: the key press, swipe-to-complete, the sheet rising, toasts. Nothing animates on its own.
+- `prefers-reduced-motion: reduce` collapses every transition and animation (rule at the end of `app.css`).
 
-## Speed (LCP under 1.5 s on mobile)
+## Mobile and speed
 
-- The LCP element is the headline text, not an image. Preload the Fraunces woff2 used by the h1.
-- No render-blocking third-party scripts, no analytics in the template, no web fonts from CDNs.
-- Images: WebP or AVIF, explicit width and height, `loading="lazy"` below the fold.
-- Keep JS for the first view small: the whole app is about 6 KB of JavaScript; keep it under 20 KB and never add a framework for a screen this size.
+- Design at 390 px, then widen. No horizontal scroll at 390 px. Safe-area insets are applied to the top bar and the tab bar (`viewport-fit=cover`).
+- `touch-action: manipulation` on `body` removes the tap delay; rows use `touch-action: pan-y` so vertical scrolling and pull-to-refresh keep working.
+- The LCP element is the weekday heading in the static HTML shell. Both fonts are preloaded. First load is about 120 KB with no third-party requests.
 
-## This template
+## Rules that keep the PWA working
 
-### The phone screen is the whole product
-- One column, max 560 px wide, centred. Design every change at 390 x 844 first; desktop just gets more margin.
-- Top: date eyebrow (Geist Mono), one Fraunces h1 of at most three words, the online/offline badge and the Install button (shown only when the browser fires `beforeinstallprompt`).
-- Summary card: the progress ring (`.ring`, amber stroke) is the one accent of the top half. The count inside is Fraunces, the total in Geist Mono.
-
-### Habit rows (`assets/app.css` lines 31-43, `render` in `assets/app.js` lines 50-86)
-- The whole left part of a row is one button (min 56 px tall): tap to toggle today. Never make the user hit a small checkbox.
-- Done = amber check and a warm border; not done = an empty ring. The 7-day dots are grey, with today's dot amber when done.
-- Streak text is Geist Mono 11 px under the name. Names wrap, never truncate.
-- The delete control is quiet (`#5a5a58`) and at least 44 px tall. Do not add swipe gestures without an undo.
-
-### Offline and install
-- `sw.js` precaches the shell (lines 3-15). Every file the first screen needs must be in `SHELL`, fonts included. When you change any of them, bump `VERSION`.
-- Never cache cross-origin requests in the service worker; the template ignores them on purpose.
-- Data lives in `localStorage` under `streak:v1`. If you change its shape, write a migration and bump the key.
-- Icons: `icons/icon-192.png`, `icons/icon-512.png` and a maskable 512 with the mark inside the central 60 %.
-
-### Motion
-- No background field here: the list is the hero. Only the first-load `.rise` entrance, the ring fill transition (0.6 s, same easing) and border-colour changes.
-
+- Strict CSP: no inline scripts, no inline event handlers and no `style=` attributes. Dynamic values go through `el.style.setProperty('--x', v)` (the `vars` prop of `h()`).
+- Never use `innerHTML`; build nodes with `h()` so user text cannot become markup.
+- When any precached file changes, add it to `PRECACHE` in `sw.js` (the checker fails if a JS, CSS or font file is missing) and bump `VERSION`.
+- Data is IndexedDB only. To change the shape: bump `VERSION` in `db.js`, add a step to `STEPS`, add the matching step in `lib/backup.js`, add a test.
+- Keep every URL relative so the app works from a sub-path.
+- `sync.js` is the only place that talks to a server. It is a stub; keep secrets on a server.
 
 ## Checklist before you finish
 
-- [ ] Only the six colour tokens are used; one amber accent per view.
-- [ ] Headlines in Fraunces, UI in Geist, numbers and labels in Geist Mono; no new font files or font links.
-- [ ] Entrance rises use `cubic-bezier(0.22, 1, 0.36, 1)` and run once; nothing else loops.
+- [ ] Only the tokens above are used; marigold appears for streaks and progress, never for buttons.
+- [ ] Headings in Bricolage Grotesque, text in Figtree; no new font files or links.
+- [ ] 390 px: no horizontal scroll, tap targets at least 44 px, primary action reachable with one thumb. 1440 px: two-pane layout holds.
+- [ ] Light and dark both read at AA contrast; focus ring visible on every control; the whole app works with the keyboard alone.
 - [ ] `prefers-reduced-motion: reduce` shows a still page.
-- [ ] 390 px wide: no horizontal scroll, tap targets >= 44 px, primary action above the fold.
-- [ ] Lighthouse mobile: LCP < 1.5 s, CLS < 0.05.
-- [ ] Rows are tappable across their full width, at least 56 px tall; works one-handed at 390 px.
-- [ ] `sw.js` VERSION bumped if any precached file changed; the app reloads offline (DevTools > Network > Offline).
-- [ ] Manifest still has 192 and 512 icons plus a maskable one; Lighthouse PWA installable check passes.
-- [ ] `python3 scripts/check.py` prints ok.
-- [ ] No key values anywhere (code, docs, screenshots). Keys are names in `.env.example` only.
+- [ ] `sw.js` VERSION bumped and PRECACHE updated if any shell file changed; the app reloads offline (DevTools, Network, Offline).
+- [ ] `npm test` exits 0 (logic tests and the static PWA checker).
+- [ ] No key values anywhere (code, docs, screenshots).
 
 ## Verify
 
 ```bash
+npm test
 ./dev.sh &
-python3 scripts/check.py
-curl -s http://127.0.0.1:5173/manifest.webmanifest | python3 -m json.tool >/dev/null && echo manifest ok
+curl -s http://127.0.0.1:5350/manifest.webmanifest | python3 -m json.tool >/dev/null && echo manifest ok
 ```

@@ -1,16 +1,35 @@
 {
-  "name": "Streak: habit tracker",
-  "short_name": "Streak",
-  "description": "Track a few daily habits. Works offline.",
-  "start_url": "./",
+  "id": "./",
+  "name": "Tallyday: habits, tasks and one line",
+  "short_name": "Tallyday",
+  "description": "A daily planner for habits, tasks and a one-line journal. Works offline and keeps your data on your device.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#121212",
-  "theme_color": "#121212",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#E9EEE6",
+  "theme_color": "#E9EEE6",
+  "categories": ["productivity", "lifestyle"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Add task", "short_name": "Add task", "description": "Capture a task", "url": "./?action=add-task", "icons": [{ "src": "icons/shortcut-task.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Today", "short_name": "Today", "description": "Open today's habits and tasks", "url": "./#/today", "icons": [{ "src": "icons/shortcut-today.png", "sizes": "96x96", "type": "image/png" }] }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": { "title": "share-title", "text": "share-text", "url": "share-url" }
+  },
+  "screenshots": [
+    { "src": "screenshots/narrow.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Today: habits, tasks and a one-line note" },
+    { "src": "screenshots/wide.png", "sizes": "1440x900", "type": "image/png", "form_factor": "wide", "label": "Two-pane layout on a desktop screen" }
   ]
 }
