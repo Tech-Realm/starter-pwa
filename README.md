@@ -2,7 +2,7 @@
 
 [![Edit this app](https://logicpacks.io/badge/edit.svg)](https://logicpacks.io/Tech-Realm/starter-pwa/edit)
 
-Live demo: <DEMO_URL>
+Live demo: https://pwa.demo.logicpacks.io/
 
 Tallyday is a complete, installable, offline-first daily planner: habits with streaks, tasks with due dates and repeats, and one line of journal a day. It is plain HTML, CSS and JavaScript modules. No framework, no build step, no dependencies, no backend and no running cost. Your data lives in the browser (IndexedDB).
 
