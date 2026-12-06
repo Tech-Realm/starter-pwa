@@ -12,7 +12,7 @@
  * Bump VERSION whenever a precached file changes. All URLs are relative to the worker's own location,
  * so the app also works from a sub-path such as /starter-pwa/.
  */
-const VERSION = 'tallyday-v1';
+const VERSION = 'tallyday-v2';
 const PRECACHE = [
   './',
   './index.html',
@@ -55,7 +55,7 @@ const PRECACHE = [
 const SCOPE = new URL('./', self.location).href; // e.g. https://host/starter-pwa/
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(PRECACHE)));
+  event.waitUntil(caches.open(VERSION).then((cache) => Promise.all(PRECACHE.map(async (u) => { const r = await fetch(u, { cache: 'reload' }); if (!r.ok) throw new Error(u + ' ' + r.status); /* hosts with clean URLs redirect x.html -> x; a redirected response cannot answer a navigation, so store a plain copy */ await cache.put(u, r.redirected ? new Response(await r.blob(), { status: r.status, headers: r.headers }) : r); }))));
   // No self.skipWaiting() here on purpose: a new version waits until the person presses Reload.
 });
 

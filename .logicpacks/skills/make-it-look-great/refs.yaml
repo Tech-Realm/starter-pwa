@@ -65,7 +65,7 @@ code:
     path: sw.js
     symbol: VERSION
     lines: [15, 53]
-    sha256: c30b9c035b4c7d676a1183edcb1f0d3331721cfa3e97516c8dbf7d9f4a2e9f38
+    sha256: 6ec919aced177a0b6d3bf81cfdc76cc439bf52c9aa98c88d6ed08abbe2b9f26d
     role: config
   - id: navigation
     path: sw.js
